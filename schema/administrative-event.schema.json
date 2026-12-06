@@ -1,0 +1,424 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:contynuity:schema:administrative-event:0.2.0",
+  "title": "Contynuity Administrative Event",
+  "description": "One entry in a portable administrative record. An event records what happened, who recorded it, what supports it, and whether anyone has confirmed it. It never records a conclusion the evidence does not support.",
+  "type": "object",
+  "required": [
+    "event_id",
+    "record_id",
+    "event_type",
+    "occurred_at",
+    "recorded_by",
+    "assertion",
+    "verification",
+    "recorded_at",
+    "permissions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "description": "Stable identifier for this event."
+    },
+    "record_id": {
+      "type": "string",
+      "description": "The administrative record (transaction) this event belongs to."
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "application_submitted",
+        "documentation_requested",
+        "submission_acknowledged",
+        "handoff_initiated",
+        "handoff_acknowledged",
+        "inspection_scheduled",
+        "inspection_completed",
+        "decision_communicated",
+        "payment_reported_issued",
+        "payment_receipt_confirmed",
+        "payment_reconciliation_failed",
+        "institutional_record_challenged",
+        "responsible_party_contacted",
+        "deadline_passed",
+        "issue_resolved",
+        "issue_withdrawn",
+        "correction_recorded",
+        "payment_expected",
+        "payment_nonreceipt_reported",
+        "payment_discrepancy_identified",
+        "payment_reconciled"
+      ],
+      "description": "The vocabulary is deliberately small and closed. Each term is one administrative fact, not an interpretation of one."
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the event happened, per its source. Not when it was recorded."
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this event entered the record. Kept separate from occurred_at so lag is visible."
+    },
+    "recorded_by": {
+      "type": "object",
+      "required": [
+        "role"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "resident",
+            "landlord",
+            "managing_agent",
+            "broker",
+            "provider",
+            "navigator",
+            "agency",
+            "system"
+          ]
+        },
+        "pseudonymous_actor_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "A reference resolved against a permission store. Never a name, an email address or an account number in the record itself."
+        }
+      }
+    },
+    "assertion": {
+      "type": "object",
+      "description": "What this event claims, stated as a claim rather than a fact, and attributed to whoever made it.",
+      "required": [
+        "claim",
+        "claimed_by"
+      ],
+      "properties": {
+        "claim": {
+          "type": "string",
+          "description": "Plain-language statement of what is being asserted. One claim per event."
+        },
+        "claimed_by": {
+          "type": "string",
+          "enum": [
+            "resident",
+            "landlord",
+            "managing_agent",
+            "broker",
+            "provider",
+            "navigator",
+            "agency",
+            "system"
+          ]
+        },
+        "amount": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{3}$"
+        },
+        "period_start": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "period_end": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "description": "What supports the assertion. Empty is a valid and meaningful state: it means no evidence is attached, not that none exists.",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "content_hash"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "document",
+              "agency_notice",
+              "rent_ledger",
+              "bank_record",
+              "correspondence",
+              "reference_number",
+              "screenshot",
+              "attestation"
+            ]
+          },
+          "content_hash": {
+            "type": "string",
+            "description": "SHA-256 of the source artifact. The artifact itself may live outside this record.",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "uri": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retention_owner": {
+            "type": "string",
+            "description": "Who holds the artifact. The record can outlive any one holder."
+          }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "description": "The heart of the format. An event is never allowed to silently resolve a conflict between sources.",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "unverified",
+            "single_source",
+            "corroborated",
+            "disputed",
+            "resolved"
+          ]
+        },
+        "confirmed_by": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Roles that independently confirmed this event."
+        },
+        "contradicts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "event_id values this event conflicts with. A contradiction is recorded, not overwritten."
+        },
+        "human_reviewed": {
+          "type": "boolean",
+          "description": "A machine may propose an interpretation. Only a person may mark a consequential event resolved."
+        },
+        "reviewed_by_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "reconciliation_with": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "next_action": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "responsible_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "registry_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^CON-\\d{3}$",
+          "description": "The Agency Connection Registry entry that routes this action, where one exists."
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "due_by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "follow_up_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "reference_numbers": {
+      "type": "array",
+      "description": "Reference numbers issued by official channels. Preserved verbatim; the record never claims they mean a resolution.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "issued_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "description": "Who may see this event, and whether that can be reversed.",
+      "properties": {
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "private_to_recorder",
+            "shared_with_named_participants",
+            "shared_with_agency",
+            "in_record_summary"
+          ]
+        },
+        "shared_with": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "revocable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "visibility",
+        "shared_with",
+        "revocable"
+      ]
+    },
+    "corrections": {
+      "type": "array",
+      "description": "Appendix-only. An event is never edited in place; a correction is a new event that references it.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "corrected_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "by_role": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "supersedes_event_id": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "verification": {
+            "properties": {
+              "status": {
+                "const": "resolved"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "verification": {
+            "required": [
+              "human_reviewed",
+              "reviewed_by_role",
+              "reviewed_at"
+            ],
+            "properties": {
+              "human_reviewed": {
+                "const": true
+              },
+              "reviewed_by_role": {
+                "type": "string",
+                "not": {
+                  "const": "system"
+                }
+              },
+              "reviewed_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "enum": [
+              "issue_resolved",
+              "payment_reconciled"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "verification": {
+            "properties": {
+              "status": {
+                "const": "resolved"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1387 @@
+{
+  "$schema": "../schema/agency-connection-registry.schema.json",
+  "registry_version": "0.2.0",
+  "registry_status": "maintained",
+  "last_verified": "2026-12-04",
+  "jurisdiction": {
+    "name": "New York City",
+    "state": "NY",
+    "country": "US"
+  },
+  "programs_in_scope": [
+    {
+      "id": "cityfheps",
+      "name": "CityFHEPS",
+      "full_name": "City Fighting Homelessness and Eviction Prevention Supplement",
+      "administering_agency": "NYC Department of Social Services (DSS) / Human Resources Administration (HRA)",
+      "established": "2018-11",
+      "scale": {
+        "households": 71887,
+        "individuals": 162000,
+        "as_of": "2026-06",
+        "fiscal_year_2027_budget_usd": 1970000000,
+        "source_ref": "SRC-004, SRC-005, SRC-006"
+      }
+    },
+    {
+      "id": "fheps",
+      "name": "FHEPS",
+      "full_name": "Family Homelessness and Eviction Prevention Supplement",
+      "administering_agency": "NYC Human Resources Administration (HRA)",
+      "established": null,
+      "scale": {
+        "households": null,
+        "individuals": null,
+        "as_of": null,
+        "source_ref": null
+      }
+    }
+  ],
+  "provenance": {
+    "description": "v0.2 channel destinations and general functions checked against published pages on 2026-12-04; detailed form validation and live operations not tested. Historical sources retained, not reverified.",
+    "verification_level_legend": {
+      "published_source_verified": "The function and channel appear in an official published government source. Not tested operationally.",
+      "unverified": "Compiled from secondary description. Requires confirmation against the official source before use."
+    },
+    "authorization_claim": "none",
+    "operational_testing": "none",
+    "disclosure": "Public Source Register v0.2.0. Channel destinations and general functions were checked against published pages on 2026-12-04. Detailed form validation, response times and live operations were NOT tested. No agency has authorized access to nonpublic records and this registry claims none. The history/reference sources are retained for provenance and are not operational routing data."
+  },
+  "problem_categories": [
+    {
+      "id": "paperwork",
+      "label": "Paperwork",
+      "supported_issue_types": [
+        "Package status",
+        "HPD submissions",
+        "Outstanding approvals"
+      ],
+      "source_ref": "SRC-018"
+    },
+    {
+      "id": "property_readiness",
+      "label": "Property readiness",
+      "supported_issue_types": [
+        "Apartment clearance",
+        "Inspections"
+      ],
+      "source_ref": "SRC-018"
+    },
+    {
+      "id": "initial_payments",
+      "label": "Initial payments",
+      "supported_issue_types": [
+        "Unit hold payments",
+        "Initial rental checks"
+      ],
+      "source_ref": "SRC-018"
+    },
+    {
+      "id": "recurring_payments",
+      "label": "Recurring payments",
+      "supported_issue_types": [
+        "Missing payments",
+        "HPD check status",
+        "Payment corrections"
+      ],
+      "source_ref": "SRC-018"
+    },
+    {
+      "id": "account_changes",
+      "label": "Account changes",
+      "supported_issue_types": [
+        "Ownership",
+        "Payment method",
+        "Mailing address",
+        "Payee changes"
+      ],
+      "source_ref": "SRC-018"
+    },
+    {
+      "id": "tenancy_changes",
+      "label": "Tenancy changes",
+      "supported_issue_types": [
+        "Renewal",
+        "Rent increases",
+        "Changes in tenancy where applicable"
+      ],
+      "source_ref": "SRC-018"
+    },
+    {
+      "id": "special_assistance",
+      "label": "Special assistance",
+      "supported_issue_types": [
+        "Landlord Special Supplemental Assistance Fund"
+      ],
+      "source_ref": "SRC-018"
+    },
+    {
+      "id": "technology_support",
+      "label": "Technology support",
+      "supported_issue_types": [
+        "Existing portal access"
+      ],
+      "source_ref": "SRC-018"
+    },
+    {
+      "id": "application_access",
+      "label": "Application access",
+      "supported_issue_types": [
+        "Application access"
+      ],
+      "source_ref": "SRC-012"
+    },
+    {
+      "id": "arrears",
+      "label": "Emergency arrears assistance",
+      "supported_issue_types": [
+        "Emergency arrears assistance"
+      ],
+      "source_ref": "SRC-026"
+    },
+    {
+      "id": "urgent_legal",
+      "label": "Urgent legal support",
+      "supported_issue_types": [
+        "Urgent legal support"
+      ],
+      "source_ref": "SRC-027"
+    },
+    {
+      "id": "discrimination",
+      "label": "Housing discrimination",
+      "supported_issue_types": [
+        "Housing discrimination"
+      ],
+      "source_ref": "SRC-028"
+    },
+    {
+      "id": "provider_access",
+      "label": "Provider enrollment",
+      "supported_issue_types": [
+        "Provider enrollment"
+      ],
+      "source_ref": "SRC-024"
+    },
+    {
+      "id": "property_offer",
+      "label": "Offer a property",
+      "supported_issue_types": [
+        "Offer a property"
+      ],
+      "source_ref": "SRC-016"
+    }
+  ],
+  "connections": [
+    {
+      "registry_id": "CON-001",
+      "group": "access_and_placement",
+      "function": "CityFHEPS screening for community residents",
+      "responsible_channel": "Homebase",
+      "official_connection_name": "Homebase locator",
+      "official_connection_url": "https://www.nyc.gov/site/hra/help/homebase-locations.page",
+      "programs": [
+        "cityfheps"
+      ],
+      "applicable_roles": [
+        "renter",
+        "navigator",
+        "provider"
+      ],
+      "problem_categories": [
+        "application_access"
+      ],
+      "required_documents": [],
+      "follow_up_procedure": "Record submission or contact, any reference and response; verify outcome. No response SLA assumed.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-011"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "Community resident pathway; confirm circumstances with Homebase.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-002",
+      "resolution_criteria": "Substantive outcome documented by appropriate source; acknowledgment alone is insufficient."
+    },
+    {
+      "registry_id": "CON-002",
+      "group": "access_and_placement",
+      "function": "Rental assistance for shelter residents",
+      "responsible_channel": "Assigned shelter housing specialist or case manager",
+      "official_connection_name": "CityFHEPS Road Map",
+      "official_connection_url": "https://www.nyc.gov/assets/cityfhepsroadmap/html/",
+      "programs": [
+        "cityfheps"
+      ],
+      "applicable_roles": [
+        "renter",
+        "provider",
+        "navigator"
+      ],
+      "problem_categories": [
+        "application_access",
+        "paperwork",
+        "property_readiness"
+      ],
+      "required_documents": [],
+      "follow_up_procedure": "Record submission or contact, any reference and response; verify outcome. No response SLA assumed.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-012"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "Assigned shelter provider pathway only.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-001",
+      "resolution_criteria": "Substantive outcome documented by appropriate source; acknowledgment alone is insufficient."
+    },
+    {
+      "registry_id": "CON-003",
+      "group": "access_and_placement",
+      "function": "FHEPS application and arrears assistance",
+      "responsible_channel": "HRA Benefits Access Center / ACCESS HRA, as applicable",
+      "official_connection_name": "FHEPS program",
+      "official_connection_url": "https://www.nyc.gov/site/hra/help/fheps.page",
+      "programs": [
+        "fheps"
+      ],
+      "applicable_roles": [
+        "renter",
+        "provider",
+        "navigator"
+      ],
+      "problem_categories": [
+        "application_access",
+        "arrears"
+      ],
+      "required_documents": [],
+      "follow_up_procedure": "Record submission or contact, any reference and response; verify outcome. No response SLA assumed.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-013"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "FHEPS application/arrears guidance; confirm Cash Assistance and household circumstances with HRA.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-020",
+      "resolution_criteria": "Substantive outcome documented by appropriate source; acknowledgment alone is insufficient."
+    },
+    {
+      "registry_id": "CON-004",
+      "group": "access_and_placement",
+      "function": "FHEPS assistance with moving",
+      "responsible_channel": "Homebase or shelter provider",
+      "official_connection_name": "ACCESS NYC FHEPS",
+      "official_connection_url": "https://access.nyc.gov/programs/family-homelessness-and-eviction-prevention-supplement-fheps/",
+      "programs": [
+        "fheps"
+      ],
+      "applicable_roles": [
+        "renter",
+        "provider",
+        "navigator",
+        "landlord",
+        "broker"
+      ],
+      "problem_categories": [
+        "tenancy_changes",
+        "application_access"
+      ],
+      "required_documents": [],
+      "follow_up_procedure": "Record submission or contact, any reference and response; verify outcome. No response SLA assumed.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-014"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "FHEPS move pathway; community or shelter circumstances determine provider.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-003",
+      "resolution_criteria": "Substantive outcome documented by appropriate source; acknowledgment alone is insufficient."
+    },
+    {
+      "registry_id": "CON-005",
+      "group": "access_and_placement",
+      "function": "Landlord and broker participation",
+      "responsible_channel": "Home Support Unit",
+      "official_connection_name": "Contact HSU",
+      "official_connection_url": "https://www.nyc.gov/site/hra/help/contact-the-home-support-unit.page",
+      "programs": [
+        "cityfheps",
+        "fheps"
+      ],
+      "applicable_roles": [
+        "landlord",
+        "broker",
+        "managing_agent",
+        "provider",
+        "navigator"
+      ],
+      "problem_categories": [
+        "property_offer",
+        "special_assistance",
+        "technology_support"
+      ],
+      "required_documents": [],
+      "follow_up_procedure": "Record submission or contact, any reference and response; verify outcome. No response SLA assumed.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-015",
+        "SRC-013",
+        "SRC-029"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "Use only if eligible for channel; no authority to access private case records is granted.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": null,
+      "resolution_criteria": "Substantive outcome documented by appropriate source; acknowledgment alone is insufficient.",
+      "contact_phone": "929-221-0047"
+    },
+    {
+      "registry_id": "CON-006",
+      "group": "access_and_placement",
+      "function": "Register an available apartment",
+      "responsible_channel": "DSS Apartment Offers Portal",
+      "official_connection_name": "Apartment registration",
+      "official_connection_url": "https://a071-dhsapps.nyc.gov/linc/",
+      "programs": [
+        "cityfheps",
+        "fheps"
+      ],
+      "applicable_roles": [
+        "landlord",
+        "broker",
+        "managing_agent",
+        "provider",
+        "renter"
+      ],
+      "problem_categories": [
+        "property_offer",
+        "property_readiness"
+      ],
+      "required_documents": [],
+      "follow_up_procedure": "Record submission or contact, any reference and response; verify outcome. No response SLA assumed.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-016"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "Authorized apartment offer; registration does not establish clearance or approval.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-005",
+      "resolution_criteria": "Substantive outcome documented by appropriate source; acknowledgment alone is insufficient."
+    },
+    {
+      "registry_id": "CON-007",
+      "group": "access_and_placement",
+      "function": "Current program forms",
+      "responsible_channel": "HRA",
+      "official_connection_name": "CityFHEPS documents",
+      "official_connection_url": "https://www.nyc.gov/site/hra/help/cityfheps-documents.page",
+      "programs": [
+        "cityfheps"
+      ],
+      "applicable_roles": [
+        "landlord",
+        "broker",
+        "managing_agent",
+        "renter",
+        "provider",
+        "navigator"
+      ],
+      "problem_categories": [
+        "paperwork"
+      ],
+      "required_documents": [],
+      "follow_up_procedure": "Record submission or contact, any reference and response; verify outcome. No response SLA assumed.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-017"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "Use only if eligible for channel; no authority to access private case records is granted.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-020",
+      "resolution_criteria": "Substantive outcome documented by appropriate source; acknowledgment alone is insufficient."
+    },
+    {
+      "registry_id": "CON-008",
+      "group": "status_and_resolution",
+      "function": "Landlord administrative inquiries",
+      "responsible_channel": "HRA Housing Services Team",
+      "official_connection_name": "Landlord inquiry form",
+      "official_connection_url": "https://www.nyc.gov/site/hra/help/landlord-inquiry-form.page",
+      "programs": [
+        "cityfheps",
+        "fheps"
+      ],
+      "applicable_roles": [
+        "landlord",
+        "managing_agent",
+        "broker"
+      ],
+      "problem_categories": [
+        "paperwork",
+        "property_readiness",
+        "initial_payments",
+        "recurring_payments",
+        "account_changes",
+        "tenancy_changes",
+        "special_assistance",
+        "technology_support"
+      ],
+      "required_documents": [
+        "Prepare issue-specific transaction reference and supporting records; consult official form for mandatory fields."
+      ],
+      "follow_up_procedure": "Preserve acknowledgment and reference if issued; await substantive response.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-018"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "Must have legitimate role and satisfy official form attestations, including designation where applicable.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-011",
+      "resolution_criteria": "Substantive outcome documented by appropriate source; acknowledgment alone is insufficient."
+    },
+    {
+      "registry_id": "CON-009",
+      "group": "status_and_resolution",
+      "function": "Broker administrative inquiries",
+      "responsible_channel": "HRA Housing Services Team",
+      "official_connection_name": "Broker inquiry form",
+      "official_connection_url": "https://www.nyc.gov/site/hra/help/broker-inquiry-form.page",
+      "programs": [
+        "cityfheps",
+        "fheps"
+      ],
+      "applicable_roles": [
+        "broker",
+        "managing_agent",
+        "landlord"
+      ],
+      "problem_categories": [
+        "paperwork",
+        "property_readiness",
+        "initial_payments",
+        "recurring_payments",
+        "account_changes",
+        "tenancy_changes",
+        "special_assistance",
+        "technology_support"
+      ],
+      "required_documents": [
+        "Prepare issue-specific transaction reference and supporting records; consult official form for mandatory fields."
+      ],
+      "follow_up_procedure": "Preserve acknowledgment and reference if issued; await substantive response.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-019"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "Must have legitimate role and satisfy official form attestations, including designation where applicable.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-011",
+      "resolution_criteria": "Substantive outcome documented by appropriate source; acknowledgment alone is insufficient."
+    },
+    {
+      "registry_id": "CON-010",
+      "group": "status_and_resolution",
+      "function": "Management company inquiries",
+      "responsible_channel": "HRA Housing Services Team",
+      "official_connection_name": "Managing agent inquiry form",
+      "official_connection_url": "https://www.nyc.gov/site/hra/help/managing-agent-inquiry-form.page",
+      "programs": [
+        "cityfheps",
+        "fheps"
+      ],
+      "applicable_roles": [
+        "managing_agent",
+        "broker",
+        "landlord"
+      ],
+      "problem_categories": [
+        "paperwork",
+        "property_readiness",
+        "initial_payments",
+        "recurring_payments",
+        "account_changes",
+        "tenancy_changes",
+        "special_assistance",
+        "technology_support"
+      ],
+      "required_documents": [
+        "Prepare issue-specific transaction reference and supporting records; consult official form for mandatory fields."
+      ],
+      "follow_up_procedure": "Preserve acknowledgment and reference if issued; await substantive response.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-020"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "Must have legitimate role and satisfy official form attestations, including designation where applicable.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-011",
+      "resolution_criteria": "Substantive outcome documented by appropriate source; acknowledgment alone is insufficient."
+    },
+    {
+      "registry_id": "CON-011",
+      "group": "status_and_resolution",
+      "function": "General payment and program inquiries",
+      "responsible_channel": "Rental Assistance Call Center",
+      "official_connection_name": "Rental Assistance Call Center",
+      "official_connection_url": "https://www.nyc.gov/site/hra/help/cityfheps.page",
+      "contact_phone": "718-557-1399",
+      "hours": "Weekdays 9 a.m.-5 p.m. (published landlord guidance)",
+      "programs": [
+        "cityfheps",
+        "fheps"
+      ],
+      "applicable_roles": [
+        "landlord",
+        "broker",
+        "managing_agent",
+        "renter",
+        "provider",
+        "navigator"
+      ],
+      "problem_categories": [
+        "recurring_payments",
+        "initial_payments",
+        "technology_support"
+      ],
+      "required_documents": [],
+      "follow_up_procedure": "Record submission or contact, any reference and response; verify outcome. No response SLA assumed.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-021",
+        "SRC-023",
+        "SRC-025"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "phone",
+      "authorization_required": "Use only if eligible for channel; no authority to access private case records is granted.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-008",
+      "resolution_criteria": "Substantive outcome documented by appropriate source; acknowledgment alone is insufficient."
+    },
+    {
+      "registry_id": "CON-012",
+      "group": "status_and_resolution",
+      "function": "CityFHEPS renewals and modifications",
+      "responsible_channel": "HRA Rental Assistance Program Unit",
+      "official_connection_name": "CityFHEPS guidance",
+      "official_connection_url": "https://www.nyc.gov/site/hra/help/cityfheps.page",
+      "programs": [
+        "cityfheps"
+      ],
+      "applicable_roles": [
+        "renter",
+        "provider",
+        "navigator",
+        "broker",
+        "landlord"
+      ],
+      "problem_categories": [
+        "tenancy_changes"
+      ],
+      "required_documents": [],
+      "follow_up_procedure": "Record submission or contact, any reference and response; verify outcome. No response SLA assumed.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-021"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "CityFHEPS participant or authorized helper; follow renewal/modification instructions.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-021",
+      "resolution_criteria": "Substantive outcome documented by appropriate source; acknowledgment alone is insufficient."
+    },
+    {
+      "registry_id": "CON-013",
+      "group": "status_and_resolution",
+      "function": "Rental arrears before eviction proceedings",
+      "responsible_channel": "HRA",
+      "official_connection_name": "Pre-eviction contact form",
+      "official_connection_url": "https://www.nyc.gov/site/hra/help/contact-before-filing-eviction-proceeding.page",
+      "programs": [
+        "cityfheps",
+        "fheps"
+      ],
+      "applicable_roles": [
+        "landlord",
+        "managing_agent",
+        "broker"
+      ],
+      "problem_categories": [
+        "arrears"
+      ],
+      "required_documents": [],
+      "follow_up_procedure": "Record submission or contact, any reference and response; verify outcome. No response SLA assumed.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-022"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "Owner or management owed rent from CityFHEPS/FHEPS tenant; not renter application.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-016",
+      "resolution_criteria": "Substantive outcome documented by appropriate source; acknowledgment alone is insufficient."
+    },
+    {
+      "registry_id": "CON-014",
+      "group": "status_and_resolution",
+      "function": "Post-placement assistance",
+      "responsible_channel": "Homebase",
+      "official_connection_name": "Aftercare services",
+      "official_connection_url": "https://portal.311.nyc.gov/article/?kanumber=KA-01578",
+      "programs": [
+        "cityfheps",
+        "fheps"
+      ],
+      "applicable_roles": [
+        "renter",
+        "provider",
+        "navigator"
+      ],
+      "problem_categories": [
+        "arrears",
+        "tenancy_changes",
+        "recurring_payments"
+      ],
+      "required_documents": [],
+      "follow_up_procedure": "Record submission or contact, any reference and response; verify outcome. No response SLA assumed.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-025",
+        "SRC-011"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "Community housing retention support; owner may refer tenant, not access tenant case.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-001",
+      "resolution_criteria": "Substantive outcome documented by appropriate source; acknowledgment alone is insufficient."
+    },
+    {
+      "registry_id": "CON-015",
+      "group": "status_and_resolution",
+      "function": "Authorized nonprofit client assistance",
+      "responsible_channel": "ACCESS HRA Provider Portal",
+      "official_connection_name": "Provider tools",
+      "official_connection_url": "https://www.nyc.gov/site/hra/partners/provider-tools.page",
+      "programs": [
+        "cityfheps",
+        "fheps"
+      ],
+      "applicable_roles": [
+        "provider",
+        "navigator"
+      ],
+      "problem_categories": [
+        "provider_access"
+      ],
+      "required_documents": [],
+      "follow_up_procedure": "Record submission or contact, any reference and response; verify outcome. No response SLA assumed.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-024"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "Organization enrollment, applicable agreement, staff permissions and client authorization; no API permission implied.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-005",
+      "resolution_criteria": "Substantive outcome documented by appropriate source; acknowledgment alone is insufficient."
+    },
+    {
+      "registry_id": "CON-016",
+      "group": "status_and_resolution",
+      "function": "Emergency assistance / One Shot Deal",
+      "responsible_channel": "Emergency assistance / One Shot Deal",
+      "official_connection_name": "Emergency assistance / One Shot Deal",
+      "official_connection_url": "https://access.nyc.gov/programs/one-shot-deal/",
+      "programs": [
+        "cityfheps",
+        "fheps"
+      ],
+      "applicable_roles": [
+        "renter",
+        "provider",
+        "navigator",
+        "landlord",
+        "managing_agent",
+        "broker"
+      ],
+      "problem_categories": [
+        "arrears",
+        "recurring_payments"
+      ],
+      "required_documents": [],
+      "follow_up_procedure": "Record contact, reference if issued, and substantive outcome.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-026"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "Use official instructions; authorized participants only.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-013",
+      "resolution_criteria": "Document substantive outcome; referral or acknowledgment alone is not resolution."
+    },
+    {
+      "registry_id": "CON-017",
+      "group": "status_and_resolution",
+      "function": "Tenant legal assistance",
+      "responsible_channel": "Tenant legal assistance",
+      "official_connection_name": "Tenant legal assistance",
+      "official_connection_url": "https://www.nyc.gov/site/hpd/services-and-information/tenants-rights-legal-assistance.page",
+      "programs": [
+        "cityfheps",
+        "fheps"
+      ],
+      "applicable_roles": [
+        "renter",
+        "provider",
+        "navigator"
+      ],
+      "problem_categories": [
+        "urgent_legal",
+        "arrears"
+      ],
+      "required_documents": [],
+      "follow_up_procedure": "Record contact, reference if issued, and substantive outcome.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-027"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "Refer promptly if eviction or legal deadline; do not wait for routine follow-up.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-016",
+      "resolution_criteria": "Document substantive outcome; referral or acknowledgment alone is not resolution."
+    },
+    {
+      "registry_id": "CON-018",
+      "group": "status_and_resolution",
+      "function": "Source of income discrimination assistance",
+      "responsible_channel": "Source of income discrimination assistance",
+      "official_connection_name": "Source of income discrimination assistance",
+      "official_connection_url": "https://www.nyc.gov/site/cchr/media/source-of-income.page",
+      "programs": [
+        "cityfheps",
+        "fheps"
+      ],
+      "applicable_roles": [
+        "landlord",
+        "broker",
+        "managing_agent",
+        "renter",
+        "provider",
+        "navigator"
+      ],
+      "problem_categories": [
+        "discrimination"
+      ],
+      "required_documents": [],
+      "follow_up_procedure": "Record contact, reference if issued, and substantive outcome.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-028"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "Use official instructions; authorized participants only.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-017",
+      "resolution_criteria": "Document substantive outcome; referral or acknowledgment alone is not resolution."
+    },
+    {
+      "registry_id": "CON-019",
+      "group": "status_and_resolution",
+      "function": "CityFHEPS special supplemental assistance guidance",
+      "responsible_channel": "CityFHEPS special supplemental assistance guidance",
+      "official_connection_name": "CityFHEPS special supplemental assistance guidance",
+      "official_connection_url": "https://www.nyc.gov/site/hra/help/home-support-unit.page",
+      "programs": [
+        "cityfheps"
+      ],
+      "applicable_roles": [
+        "landlord",
+        "broker",
+        "managing_agent"
+      ],
+      "problem_categories": [
+        "special_assistance"
+      ],
+      "required_documents": [],
+      "follow_up_procedure": "Record contact, reference if issued, and substantive outcome.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-029"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "Use official instructions; authorized participants only.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-005",
+      "resolution_criteria": "Document substantive outcome; referral or acknowledgment alone is not resolution."
+    },
+    {
+      "registry_id": "CON-020",
+      "group": "status_and_resolution",
+      "function": "FHEPS forms and program guidance",
+      "responsible_channel": "FHEPS forms and program guidance",
+      "official_connection_name": "FHEPS forms and program guidance",
+      "official_connection_url": "https://www.nyc.gov/site/hra/help/fheps.page",
+      "programs": [
+        "fheps"
+      ],
+      "applicable_roles": [
+        "landlord",
+        "broker",
+        "managing_agent",
+        "renter",
+        "provider",
+        "navigator"
+      ],
+      "problem_categories": [
+        "paperwork",
+        "tenancy_changes"
+      ],
+      "required_documents": [],
+      "follow_up_procedure": "Record contact, reference if issued, and substantive outcome.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-013"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "Use official instructions; authorized participants only.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-007",
+      "resolution_criteria": "Document substantive outcome; referral or acknowledgment alone is not resolution."
+    },
+    {
+      "registry_id": "CON-021",
+      "group": "status_and_resolution",
+      "function": "CityFHEPS renewal guidance",
+      "responsible_channel": "CityFHEPS renewal guidance",
+      "official_connection_name": "CityFHEPS renewal guidance",
+      "official_connection_url": "https://www.nyc.gov/site/hra/help/cityfheps.page",
+      "programs": [
+        "cityfheps"
+      ],
+      "applicable_roles": [
+        "renter",
+        "provider",
+        "navigator",
+        "broker",
+        "landlord"
+      ],
+      "problem_categories": [
+        "tenancy_changes"
+      ],
+      "required_documents": [],
+      "follow_up_procedure": "Record contact, reference if issued, and substantive outcome.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-021"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "Use official instructions; authorized participants only.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-012",
+      "resolution_criteria": "Document substantive outcome; referral or acknowledgment alone is not resolution."
+    },
+    {
+      "registry_id": "CON-022",
+      "group": "status_and_resolution",
+      "function": "CityFHEPS assigned provider placement guidance",
+      "responsible_channel": "CityFHEPS assigned provider placement guidance",
+      "official_connection_name": "CityFHEPS assigned provider placement guidance",
+      "official_connection_url": "https://www.nyc.gov/assets/cityfhepsroadmap/html/",
+      "programs": [
+        "cityfheps"
+      ],
+      "applicable_roles": [
+        "renter",
+        "provider",
+        "navigator",
+        "landlord",
+        "broker",
+        "managing_agent"
+      ],
+      "problem_categories": [
+        "property_readiness",
+        "paperwork",
+        "application_access"
+      ],
+      "required_documents": [],
+      "follow_up_procedure": "Record contact, reference if issued, and substantive outcome.",
+      "verification_level": "published_source_verified",
+      "source_refs": [
+        "SRC-012"
+      ],
+      "notes": null,
+      "last_verified_at": "2026-12-04",
+      "channel_type": "web",
+      "authorization_required": "Assigned provider / applicable placement pathway required.",
+      "lifecycle": "active",
+      "routing_status": "enabled",
+      "operational_testing": "not_tested",
+      "fallback_connection_id": "CON-002",
+      "resolution_criteria": "Document substantive outcome; referral or acknowledgment alone is not resolution."
+    }
+  ],
+  "source_references": [
+    {
+      "id": "SRC-011",
+      "publisher": "NYC HRA",
+      "title": "Homebase locations",
+      "url": "https://www.nyc.gov/site/hra/help/homebase-locations.page",
+      "date": null,
+      "type": "official_agency_page"
+    },
+    {
+      "id": "SRC-012",
+      "publisher": "NYC HRA",
+      "title": "CityFHEPS Road Map",
+      "url": "https://www.nyc.gov/assets/cityfhepsroadmap/html/",
+      "date": null,
+      "type": "official_agency_page"
+    },
+    {
+      "id": "SRC-013",
+      "publisher": "NYC HRA",
+      "title": "FHEPS",
+      "url": "https://www.nyc.gov/site/hra/help/fheps.page",
+      "date": null,
+      "type": "official_agency_page"
+    },
+    {
+      "id": "SRC-014",
+      "publisher": "NYC HRA",
+      "title": "FHEPS ACCESS NYC",
+      "url": "https://access.nyc.gov/programs/family-homelessness-and-eviction-prevention-supplement-fheps/",
+      "date": null,
+      "type": "official_agency_page"
+    },
+    {
+      "id": "SRC-015",
+      "publisher": "NYC HRA",
+      "title": "Home Support Unit contact",
+      "url": "https://www.nyc.gov/site/hra/help/contact-the-home-support-unit.page",
+      "date": null,
+      "type": "official_agency_page"
+    },
+    {
+      "id": "SRC-016",
+      "publisher": "NYC HRA",
+      "title": "Apartment offer registration",
+      "url": "https://a071-dhsapps.nyc.gov/linc/",
+      "date": null,
+      "type": "official_agency_page"
+    },
+    {
+      "id": "SRC-017",
+      "publisher": "NYC HRA",
+      "title": "CityFHEPS documents",
+      "url": "https://www.nyc.gov/site/hra/help/cityfheps-documents.page",
+      "date": null,
+      "type": "official_agency_page"
+    },
+    {
+      "id": "SRC-018",
+      "publisher": "NYC HRA",
+      "title": "Landlord inquiry",
+      "url": "https://www.nyc.gov/site/hra/help/landlord-inquiry-form.page",
+      "date": null,
+      "type": "official_agency_page"
+    },
+    {
+      "id": "SRC-019",
+      "publisher": "NYC HRA",
+      "title": "Broker inquiry",
+      "url": "https://www.nyc.gov/site/hra/help/broker-inquiry-form.page",
+      "date": null,
+      "type": "official_agency_page"
+    },
+    {
+      "id": "SRC-020",
+      "publisher": "NYC HRA",
+      "title": "Managing agent inquiry",
+      "url": "https://www.nyc.gov/site/hra/help/managing-agent-inquiry-form.page",
+      "date": null,
+      "type": "official_agency_page"
+    },
+    {
+      "id": "SRC-021",
+      "publisher": "NYC HRA",
+      "title": "CityFHEPS",
+      "url": "https://www.nyc.gov/site/hra/help/cityfheps.page",
+      "date": null,
+      "type": "official_agency_page"
+    },
+    {
+      "id": "SRC-022",
+      "publisher": "NYC HRA",
+      "title": "Pre-eviction owner contact",
+      "url": "https://www.nyc.gov/site/hra/help/contact-before-filing-eviction-proceeding.page",
+      "date": null,
+      "type": "official_agency_page"
+    },
+    {
+      "id": "SRC-023",
+      "publisher": "NYC HRA",
+      "title": "Landlord resources",
+      "url": "https://www.nyc.gov/site/hra/help/landlords.page",
+      "date": null,
+      "type": "official_agency_page"
+    },
+    {
+      "id": "SRC-024",
+      "publisher": "NYC HRA",
+      "title": "Provider tools",
+      "url": "https://www.nyc.gov/site/hra/partners/provider-tools.page",
+      "date": null,
+      "type": "official_agency_page"
+    },
+    {
+      "id": "SRC-025",
+      "publisher": "NYC311",
+      "title": "Homebase and landlord support",
+      "url": "https://portal.311.nyc.gov/article/?kanumber=KA-01578",
+      "date": null,
+      "type": "official_agency_page"
+    },
+    {
+      "id": "SRC-026",
+      "publisher": "NYC HRA",
+      "title": "Emergency assistance",
+      "url": "https://access.nyc.gov/programs/one-shot-deal/",
+      "date": null,
+      "type": "official_agency_page"
+    },
+    {
+      "id": "SRC-027",
+      "publisher": "NYC Department of Housing Preservation and Development (HPD)",
+      "title": "Tenant legal assistance",
+      "url": "https://www.nyc.gov/site/hpd/services-and-information/tenants-rights-legal-assistance.page",
+      "date": null,
+      "type": "official_agency_page"
+    },
+    {
+      "id": "SRC-028",
+      "publisher": "NYC Commission on Human Rights (CCHR)",
+      "title": "Source of income discrimination",
+      "url": "https://www.nyc.gov/site/cchr/media/source-of-income.page",
+      "date": null,
+      "type": "official_agency_page"
+    },
+    {
+      "id": "SRC-029",
+      "publisher": "NYC HRA",
+      "title": "Home Support Unit",
+      "url": "https://www.nyc.gov/site/hra/help/home-support-unit.page",
+      "date": null,
+      "type": "official_agency_page"
+    }
+  ],
+  "maintenance": {
+    "correction_process": "Open an issue naming the registry_id and the official source that contradicts the entry. The entry's source_refs are updated and the change is recorded in CHANGELOG.md against the cited source.",
+    "staleness_rule": "Entries not reverified within 90 days are marked unverified by the router. The router refuses to route on a stale record rather than guessing.",
+    "known_gaps": [
+      "CON-008, CON-009, CON-010 have inquiry-form URLs recorded at the HRA form pages; the forms themselves still require in-browser confirmation.",
+      "No response times have been tested for any channel.",
+      "No agency has reviewed or authorized any entry.",
+      "FHEPS caseload, individual count and budget are not recorded; no sourced figure exists.",
+      "Seven problem categories were added in v0.2 (application_access, arrears, urgent_legal, discrimination, provider_access, property_offer). Each now cites a source; none has been validated against an agency intake taxonomy.",
+      "src/router.py and data/routing-rules.json were not available for verification in the rebuild that produced this file. Tests exist; they have not been run against this registry."
+    ]
+  },
+  "reference_library": {
+    "description": "Sources retained for provenance and programme context. These are NOT operational routing data and no connection cites them. New York City operates many rental assistance programmes beyond CityFHEPS and FHEPS; these are recorded here so a reader can see what exists outside this registry's current scope, and so the next version knows where to look. See docs/design-decisions.md, decision 10.",
+    "sources": [
+      {
+        "id": "SRC-001",
+        "publisher": "New York City Government",
+        "title": "CityFHEPS program and Road Map pages, HRA",
+        "url": "https://www.nyc.gov/site/hra/help/cityfheps.page",
+        "date": null,
+        "type": "official_agency_page"
+      },
+      {
+        "id": "SRC-002",
+        "publisher": "HRA",
+        "title": "Housing Services Team inquiry forms (landlord, broker, managing agent) and Rental Assistance Call Center",
+        "url": null,
+        "date": null,
+        "type": "official_agency_form"
+      },
+      {
+        "id": "SRC-003",
+        "publisher": "DSS / HRA",
+        "title": "ACCESS HRA Provider Portal and provider enrollment resources",
+        "url": "https://access.nyc.gov/",
+        "date": null,
+        "type": "official_agency_portal"
+      },
+      {
+        "id": "SRC-007",
+        "publisher": "HRA",
+        "title": "Housing Services Team inquiry form issue taxonomy",
+        "url": null,
+        "date": null,
+        "type": "official_agency_form"
+      },
+      {
+        "id": "SRC-030",
+        "publisher": "New York City Housing Authority (NYCHA)",
+        "title": "NYCHA Section 8 self service",
+        "url": "https://www.nyc.gov/site/nycha/section-8/self-service.page",
+        "date": null,
+        "type": "official_agency_page"
+      },
+      {
+        "id": "SRC-031",
+        "publisher": "NYC Department of Housing Preservation and Development (HPD)",
+        "title": "HPD Section 8",
+        "url": "https://www.nyc.gov/site/hpd/services-and-information/about-section-8.page",
+        "date": null,
+        "type": "official_agency_page"
+      },
+      {
+        "id": "SRC-032",
+        "publisher": "NYC HRA",
+        "title": "SOTA",
+        "url": "https://www.nyc.gov/site/hra/help/sota.page",
+        "date": null,
+        "type": "official_agency_page"
+      },
+      {
+        "id": "SRC-033",
+        "publisher": "NYC HRA",
+        "title": "Pathway Home",
+        "url": "https://www.nyc.gov/site/hra/help/pathway-home.page",
+        "date": null,
+        "type": "official_agency_page"
+      },
+      {
+        "id": "SRC-034",
+        "publisher": "NYC HRA",
+        "title": "CITYFEPS legacy",
+        "url": "https://www.nyc.gov/site/hra/help/cityfeps.page",
+        "date": null,
+        "type": "official_agency_page"
+      },
+      {
+        "id": "SRC-035",
+        "publisher": "NYC Department of Housing Preservation and Development (HPD)",
+        "title": "HPD SCRIE",
+        "url": "https://www.nyc.gov/site/hpd/services-and-information/scrie.page",
+        "date": null,
+        "type": "official_agency_page"
+      },
+      {
+        "id": "SRC-036",
+        "publisher": "NYC HRA",
+        "title": "Rental assistance inventory",
+        "url": "https://www.nyc.gov/site/hra/help/rental-assistance.page",
+        "date": null,
+        "type": "official_agency_page"
+      },
+      {
+        "id": "SRC-037",
+        "publisher": "NYC Department of Housing Preservation and Development (HPD)",
+        "title": "Rental assistance and home modification",
+        "url": "https://www.nyc.gov/site/hpd/services-and-information/rental-assistance-and-home-modification.page",
+        "date": null,
+        "type": "official_agency_page"
+      },
+      {
+        "id": "SRC-038",
+        "publisher": "NYC Open Data",
+        "title": "Benefits and Programs dataset",
+        "url": "https://data.cityofnewyork.us/dataset/Benefits-and-Programs-API/kvhd-5fmu",
+        "date": null,
+        "type": "official_agency_page"
+      },
+      {
+        "id": "SRC-039",
+        "publisher": "NYC Open Data",
+        "title": "Historical benefits dataset",
+        "url": "https://data.cityofnewyork.us/Social-Services/Benefits-and-Programs-API-Historical-/2j8u-wtju",
+        "date": null,
+        "type": "official_agency_page"
+      },
+      {
+        "id": "SRC-040",
+        "publisher": "NYC Planning Labs",
+        "title": "GeoSearch docs",
+        "url": "https://geosearch.planninglabs.nyc/docs/",
+        "date": null,
+        "type": "official_agency_page"
+      },
+      {
+        "id": "SRC-041",
+        "publisher": "NYC Open Data",
+        "title": "Open HPD violations",
+        "url": "https://data.cityofnewyork.us/Housing-Development/Open-HPD-Violations/csn4-vhvf",
+        "date": null,
+        "type": "official_agency_page"
+      },
+      {
+        "id": "SRC-042",
+        "publisher": "NYC Opportunity",
+        "title": "NYC Benefits screening API",
+        "url": "https://www.nyc.gov/site/opportunity/portfolio/nyc-screening-api.page",
+        "date": null,
+        "type": "official_agency_page"
+      }
+    ]
+  },
+  "evidence_sources": {
+    "description": "Oversight and audit sources that establish the scale of the problem and the documented gap. These back the figures in programs_in_scope.scale and the \"Why now\" section, not any individual connection entry.",
+    "sources": [
+      {
+        "id": "SRC-004",
+        "publisher": "NYC Comptroller",
+        "title": "Comments on New York City's Fiscal Year 2027 Adopted Budget",
+        "url": "https://comptroller.nyc.gov/reports/comments-on-new-york-citys-fiscal-year-2027-adopted-budget/",
+        "date": "2026",
+        "type": "oversight_report",
+        "cited_by": "registry-scale-and-evidence"
+      },
+      {
+        "id": "SRC-005",
+        "publisher": "NYC Mayor's Office of Operations",
+        "title": "Mayor's Management Report, HRA section (CityFHEPS caseload and average subsidy)",
+        "url": "https://www.nyc.gov/assets/operations/downloads/pdf/mmr2026/hra.pdf",
+        "date": "2026-09",
+        "type": "official_agency_report",
+        "cited_by": "registry-scale-and-evidence"
+      },
+      {
+        "id": "SRC-006",
+        "publisher": "NYC Comptroller",
+        "title": "Q4 FY2026 Quarterly Cash Report",
+        "url": "https://comptroller.nyc.gov/wp-content/uploads/documents/QCR-4Q26-Final.pdf",
+        "date": "2026-09",
+        "type": "oversight_report",
+        "cited_by": "registry-scale-and-evidence"
+      },
+      {
+        "id": "SRC-008",
+        "publisher": "New York City Council, Committee on General Welfare",
+        "title": "Hearing record: CityFHEPS operational bills and landlord portal testimony (DSS)",
+        "url": "https://hearinghearings.nyc/hearings/committee-on-general-welfare-local-law-to-amend-the-administrative-code-of-the-city-of-new-york-in-2026-09-22",
+        "date": "2026-09-22",
+        "type": "legislative_hearing",
+        "cited_by": "registry-scale-and-evidence"
+      },
+      {
+        "id": "SRC-009",
+        "publisher": "New York City Council",
+        "title": "Int 1090-2026, A landlord portal for rental assistance programs",
+        "url": "https://legistar.council.nyc.gov/gateway.aspx?m=l&id=78375",
+        "date": "2026",
+        "type": "proposed_legislation",
+        "cited_by": "registry-scale-and-evidence"
+      },
+      {
+        "id": "SRC-010",
+        "publisher": "Office of the New York State Comptroller",
+        "title": "Administration of the CityFHEPS Program for DSS Homebase Clients",
+        "url": "https://www.osc.ny.gov/state-agencies/audits/2026/01/07/administration-cityfheps-program-department-social-services-homebase-clients",
+        "date": "2026-01-07",
+        "type": "audit",
+        "cited_by": "registry-scale-and-evidence"
+      }
+    ]
+  },
+  "claims": {
+    "agency": "No automated process may set verification.status to resolved. The record format requires a named human reviewer whose role is not \"system\". This is enforced in schema/administrative-event.schema.json.",
+    "commons": "The registry, the event format and the Passport envelope are published under open licences. A landlord's software, a nonprofit's case system or a city portal can implement the format without adopting any platform.",
+    "economic_conditions": "Not claimed. This is a coordination and evidence layer, not a market intervention. Anyone asserting otherwise on this registry's behalf is overstating what it does.",
+    "extractive_system_test": "This registry routes people to official public channels and holds no personal data. It does not improve any institution's throughput as its purpose, and it cannot function as a screening signal because it has no field for a person."
+  }
+}

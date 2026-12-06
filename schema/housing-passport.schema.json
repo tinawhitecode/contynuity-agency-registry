@@ -1,0 +1,117 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:contynuity:schema:housing-passport:0.2.0",
+  "title": "Contynuity Housing Passport envelope",
+  "description": "Envelope only. Validate each event against urn:contynuity:schema:administrative-event:0.2.0 and apply cross-record checks (every contradicts and reconciliation_with id must resolve within the envelope).",
+  "type": "object",
+  "required": [
+    "record_id",
+    "program",
+    "events"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "record_type": {
+      "type": "string"
+    },
+    "program": {
+      "enum": [
+        "cityfheps",
+        "fheps"
+      ]
+    },
+    "jurisdiction": {
+      "type": "string"
+    },
+    "demonstration_notice": {
+      "type": "string"
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "ref"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "resident",
+              "landlord",
+              "managing_agent",
+              "broker",
+              "provider",
+              "navigator"
+            ]
+          },
+          "ref": {
+            "type": "string",
+            "description": "Pseudonymous reference resolved against a permission store. Never a name."
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object"
+      }
+    },
+    "record_state": {
+      "type": "object",
+      "properties": {
+        "open_issue": {
+          "type": "boolean"
+        },
+        "issue_summary": {
+          "type": "string"
+        },
+        "resolution_status": {
+          "enum": [
+            "unresolved",
+            "resolved",
+            "withdrawn"
+          ]
+        },
+        "outstanding_action_responsible_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "next_follow_up": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_sufficiency": {
+          "type": "string"
+        }
+      }
+    },
+    "record_integrity": {
+      "type": "object",
+      "properties": {
+        "correction_policy": {
+          "type": "string"
+        },
+        "machine_role": {
+          "type": "string"
+        },
+        "export_formats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

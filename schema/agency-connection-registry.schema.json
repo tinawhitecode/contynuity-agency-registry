@@ -1,0 +1,437 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:contynuity:schema:agency-registry:0.2.0",
+  "title": "Contynuity Agency Connection Registry",
+  "description": "A registry of administrative functions in a public assistance program, each mapped to the official channel that performs it. Entries route to official channels; they do not replicate or replace them.",
+  "type": "object",
+  "required": [
+    "registry_version",
+    "jurisdiction",
+    "connections",
+    "source_references"
+  ],
+  "properties": {
+    "registry_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "registry_status": {
+      "type": "string",
+      "enum": [
+        "initial-public-source-inventory",
+        "maintained"
+      ]
+    },
+    "last_verified": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the registry as a whole was last checked against its cited sources."
+    },
+    "jurisdiction": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "state": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "country": {
+          "type": "string"
+        }
+      }
+    },
+    "programs_in_scope": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "full_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "administering_agency": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "established": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scale": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "households": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "individuals": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "as_of": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "fiscal_year_2027_budget_usd": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "source_ref": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Every registry must state plainly what has and has not been tested.",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "verification_level_legend": {
+          "type": "object"
+        },
+        "authorization_claim": {
+          "type": "string"
+        },
+        "operational_testing": {
+          "type": "string"
+        }
+      }
+    },
+    "problem_categories": {
+      "type": "array",
+      "description": "The vocabulary a person uses to describe what went wrong, mapped to the issue types an agency recognises.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "supported_issue_types"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "label": {
+            "type": "string"
+          },
+          "supported_issue_types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/connection"
+      }
+    },
+    "source_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "publisher",
+          "title"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^SRC-\\d{3}$"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "official_agency_page",
+              "official_agency_form",
+              "official_agency_portal",
+              "official_agency_report",
+              "oversight_report",
+              "audit",
+              "legislative_hearing",
+              "proposed_legislation",
+              "secondary"
+            ]
+          }
+        }
+      }
+    },
+    "maintenance": {
+      "type": "object",
+      "properties": {
+        "correction_process": {
+          "type": "string"
+        },
+        "staleness_rule": {
+          "type": "string"
+        },
+        "known_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "$schema": {
+      "type": "string"
+    },
+    "evidence_sources": {
+      "type": "object",
+      "description": "Oversight and audit sources backing the scale figures, not individual connections."
+    },
+    "reference_library": {
+      "type": "object",
+      "description": "Sources retained for provenance and programme context. Not operational routing data."
+    },
+    "claims": {
+      "type": "object",
+      "description": "What this registry does and does not claim against the three questions Mozilla Foundation asks of every bet."
+    }
+  },
+  "definitions": {
+    "connection": {
+      "type": "object",
+      "required": [
+        "registry_id",
+        "group",
+        "function",
+        "responsible_channel",
+        "verification_level",
+        "source_refs",
+        "programs",
+        "applicable_roles",
+        "problem_categories",
+        "last_verified_at",
+        "channel_type",
+        "authorization_required",
+        "lifecycle",
+        "routing_status",
+        "operational_testing",
+        "resolution_criteria"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "registry_id": {
+          "type": "string",
+          "pattern": "^CON-\\d{3}$",
+          "description": "Stable identifier. Assigned once, never reused, never renumbered when entries are removed."
+        },
+        "group": {
+          "type": "string",
+          "enum": [
+            "access_and_placement",
+            "status_and_resolution"
+          ]
+        },
+        "function": {
+          "type": "string",
+          "description": "What the person needs performed, in plain language. Not the agency's name for it."
+        },
+        "responsible_channel": {
+          "type": "string",
+          "description": "The office, unit or provider that performs the function."
+        },
+        "official_connection_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "official_connection_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Public URL of the official channel. Null where no stable public URL is recorded yet.",
+          "format": "uri"
+        },
+        "contact_phone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hours": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "programs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Program ids this connection applies to."
+        },
+        "applicable_roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "renter",
+              "landlord",
+              "managing_agent",
+              "broker",
+              "provider",
+              "navigator"
+            ]
+          }
+        },
+        "problem_categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Problem category ids this connection can address."
+        },
+        "required_documents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Information a person should have ready before contacting this channel. Guidance only — never a determination of eligibility."
+        },
+        "follow_up_procedure": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "What happens after contact, including whether a reference number is issued and what it means."
+        },
+        "verification_level": {
+          "type": "string",
+          "enum": [
+            "published_source_verified",
+            "unverified"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^SRC-\\d{3}$"
+          },
+          "minItems": 1,
+          "description": "Source ids this entry cites. Must resolve against source_references or evidence_sources."
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "authorization_required": {
+          "type": "string"
+        },
+        "resolution_criteria": {
+          "type": "string"
+        },
+        "channel_type": {
+          "type": "string"
+        },
+        "operational_testing": {
+          "type": "string"
+        },
+        "last_verified_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "lifecycle": {
+          "enum": [
+            "active",
+            "withdrawn"
+          ]
+        },
+        "routing_status": {
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
+        },
+        "fallback_connection_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^CON-\\d{3}$"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

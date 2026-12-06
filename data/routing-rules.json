@@ -1,0 +1,397 @@
+[
+  {
+    "id": "RULE-001",
+    "program": "cityfheps",
+    "category": "application_access",
+    "context": "shelter",
+    "roles": [
+      "renter",
+      "provider",
+      "navigator"
+    ],
+    "connections": [
+      "CON-002",
+      "CON-022"
+    ],
+    "note": "Shelter residents enter through the assigned specialist pathway, not the community route."
+  },
+  {
+    "id": "RULE-002",
+    "program": "cityfheps",
+    "category": "application_access",
+    "context": "community",
+    "roles": [
+      "renter",
+      "provider",
+      "navigator"
+    ],
+    "connections": [
+      "CON-001"
+    ],
+    "note": "Community residents screen through Homebase."
+  },
+  {
+    "id": "RULE-003",
+    "program": "fheps",
+    "category": "application_access",
+    "context": "community",
+    "roles": [
+      "renter",
+      "provider",
+      "navigator"
+    ],
+    "connections": [
+      "CON-003",
+      "CON-004"
+    ],
+    "note": "FHEPS application and move pathways."
+  },
+  {
+    "id": "RULE-004",
+    "program": "cityfheps",
+    "category": "paperwork",
+    "context": "authorized_transaction",
+    "roles": [
+      "landlord",
+      "managing_agent",
+      "broker"
+    ],
+    "connections": [
+      "CON-007",
+      "CON-008",
+      "CON-009",
+      "CON-010"
+    ],
+    "note": "Role-specific inquiry forms route to the HRA Housing Services Team. CON-007 is the current forms inventory, which should be checked before any submission."
+  },
+  {
+    "id": "RULE-005",
+    "program": "cityfheps",
+    "category": "recurring_payments",
+    "context": "authorized_transaction",
+    "roles": [
+      "landlord",
+      "managing_agent",
+      "broker"
+    ],
+    "connections": [
+      "CON-008",
+      "CON-009",
+      "CON-010",
+      "CON-011"
+    ],
+    "note": "Payment reconciliation for owners and agents only. The renter-side route is RULE-023."
+  },
+  {
+    "id": "RULE-006",
+    "program": "fheps",
+    "category": "recurring_payments",
+    "context": "authorized_transaction",
+    "roles": [
+      "landlord",
+      "managing_agent",
+      "broker"
+    ],
+    "connections": [
+      "CON-008",
+      "CON-009",
+      "CON-010",
+      "CON-011"
+    ],
+    "note": "Same channels serve both programmes."
+  },
+  {
+    "id": "RULE-007",
+    "program": "cityfheps",
+    "category": "initial_payments",
+    "context": "authorized_transaction",
+    "roles": [
+      "landlord",
+      "managing_agent",
+      "broker"
+    ],
+    "connections": [
+      "CON-008",
+      "CON-009",
+      "CON-010",
+      "CON-011"
+    ],
+    "note": "Unit hold and initial check inquiries."
+  },
+  {
+    "id": "RULE-008",
+    "program": "cityfheps",
+    "category": "account_changes",
+    "context": "authorized_transaction",
+    "roles": [
+      "landlord",
+      "managing_agent",
+      "broker"
+    ],
+    "connections": [
+      "CON-008",
+      "CON-009",
+      "CON-010"
+    ],
+    "note": "Ownership, payee, mailing address and payment method changes."
+  },
+  {
+    "id": "RULE-009",
+    "program": "cityfheps",
+    "category": "tenancy_changes",
+    "context": "authorized_transaction",
+    "roles": [
+      "renter",
+      "landlord",
+      "provider",
+      "navigator"
+    ],
+    "connections": [
+      "CON-012",
+      "CON-021"
+    ],
+    "note": "Renewals and modifications."
+  },
+  {
+    "id": "RULE-010",
+    "program": "cityfheps",
+    "category": "special_assistance",
+    "context": "authorized_transaction",
+    "roles": [
+      "landlord",
+      "managing_agent",
+      "broker"
+    ],
+    "connections": [
+      "CON-019",
+      "CON-005"
+    ],
+    "note": "Landlord Special Supplemental Assistance guidance."
+  },
+  {
+    "id": "RULE-011",
+    "program": "cityfheps",
+    "category": "property_readiness",
+    "context": "authorized_transaction",
+    "roles": [
+      "renter",
+      "landlord",
+      "broker",
+      "provider"
+    ],
+    "connections": [
+      "CON-006",
+      "CON-022"
+    ],
+    "note": "Clearance and inspection status. Available to parties to the transaction; registering a unit is CON-006, which is an owner/broker action."
+  },
+  {
+    "id": "RULE-012",
+    "program": "cityfheps",
+    "category": "property_offer",
+    "context": "authorized_transaction",
+    "roles": [
+      "landlord",
+      "broker",
+      "managing_agent"
+    ],
+    "connections": [
+      "CON-006",
+      "CON-005"
+    ],
+    "note": "Registering an available unit does not establish clearance or approval."
+  },
+  {
+    "id": "RULE-013",
+    "program": "fheps",
+    "category": "property_offer",
+    "context": "authorized_transaction",
+    "roles": [
+      "landlord",
+      "broker",
+      "managing_agent"
+    ],
+    "connections": [
+      "CON-005",
+      "CON-006"
+    ],
+    "note": "Same registration channel."
+  },
+  {
+    "id": "RULE-014",
+    "program": "fheps",
+    "category": "paperwork",
+    "context": "authorized_transaction",
+    "roles": [
+      "landlord",
+      "managing_agent",
+      "broker"
+    ],
+    "connections": [
+      "CON-020",
+      "CON-008",
+      "CON-009",
+      "CON-010"
+    ],
+    "note": "FHEPS forms and guidance, plus the role inquiry forms."
+  },
+  {
+    "id": "RULE-015",
+    "program": "cityfheps",
+    "category": "arrears",
+    "context": "authorized_transaction",
+    "roles": [
+      "landlord",
+      "managing_agent",
+      "broker"
+    ],
+    "connections": [
+      "CON-013",
+      "CON-016"
+    ],
+    "note": "CON-013 is the owner-side pre-eviction contact. Never returned to a renter."
+  },
+  {
+    "id": "RULE-016",
+    "program": "fheps",
+    "category": "arrears",
+    "context": "authorized_transaction",
+    "roles": [
+      "landlord",
+      "managing_agent",
+      "broker"
+    ],
+    "connections": [
+      "CON-013",
+      "CON-016"
+    ],
+    "note": "Owner-side arrears route."
+  },
+  {
+    "id": "RULE-017",
+    "program": "cityfheps",
+    "category": "arrears",
+    "context": "eviction_filed",
+    "roles": [
+      "renter",
+      "provider",
+      "navigator"
+    ],
+    "connections": [
+      "CON-017",
+      "CON-016",
+      "CON-014"
+    ],
+    "note": "Legal deadline present. Return legal support first."
+  },
+  {
+    "id": "RULE-018",
+    "program": "cityfheps",
+    "category": "urgent_legal",
+    "context": "deadline_pending",
+    "roles": [
+      "renter",
+      "provider",
+      "navigator"
+    ],
+    "connections": [
+      "CON-017"
+    ],
+    "note": "Prompt referral. Do not wait for routine follow-up."
+  },
+  {
+    "id": "RULE-019",
+    "program": "cityfheps",
+    "category": "discrimination",
+    "context": "authorized_transaction",
+    "roles": [
+      "renter",
+      "provider",
+      "navigator",
+      "landlord",
+      "broker"
+    ],
+    "connections": [
+      "CON-018"
+    ],
+    "note": "Source-of-income discrimination. Rights information for all parties."
+  },
+  {
+    "id": "RULE-020",
+    "program": "cityfheps",
+    "category": "provider_access",
+    "context": "authorized_transaction",
+    "roles": [
+      "provider",
+      "navigator"
+    ],
+    "connections": [
+      "CON-015"
+    ],
+    "note": "Organization enrollment required. No API permission implied."
+  },
+  {
+    "id": "RULE-021",
+    "program": "fheps",
+    "category": "provider_access",
+    "context": "authorized_transaction",
+    "roles": [
+      "provider",
+      "navigator"
+    ],
+    "connections": [
+      "CON-015"
+    ],
+    "note": "Same provider enrolment route."
+  },
+  {
+    "id": "RULE-022",
+    "program": "cityfheps",
+    "category": "technology_support",
+    "context": "authorized_transaction",
+    "roles": [
+      "landlord",
+      "managing_agent",
+      "broker",
+      "provider"
+    ],
+    "connections": [
+      "CON-011",
+      "CON-005"
+    ],
+    "note": "Existing portal access problems."
+  },
+  {
+    "id": "RULE-023",
+    "program": "cityfheps",
+    "category": "recurring_payments",
+    "context": "authorized_transaction",
+    "roles": [
+      "renter",
+      "provider",
+      "navigator"
+    ],
+    "connections": [
+      "CON-014",
+      "CON-011"
+    ],
+    "note": "Renter-side payment question. Distinct from RULE-005, which serves owner/agent roles. No case-record access is granted."
+  },
+  {
+    "id": "RULE-024",
+    "program": "fheps",
+    "category": "tenancy_changes",
+    "context": "authorized_transaction",
+    "roles": [
+      "renter",
+      "landlord",
+      "provider",
+      "navigator"
+    ],
+    "connections": [
+      "CON-020",
+      "CON-004"
+    ],
+    "note": "FHEPS renewal and move pathways."
+  }
+]
