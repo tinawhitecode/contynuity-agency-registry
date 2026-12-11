@@ -1377,11 +1377,5 @@
         "cited_by": "registry-scale-and-evidence"
       }
     ]
-  },
-  "claims": {
-    "agency": "No automated process may set verification.status to resolved. The record format requires a named human reviewer whose role is not \"system\". This is enforced in schema/administrative-event.schema.json.",
-    "commons": "The registry, the event format and the Passport envelope are published under open licences. A landlord's software, a nonprofit's case system or a city portal can implement the format without adopting any platform.",
-    "economic_conditions": "Not claimed. This is a coordination and evidence layer, not a market intervention. Anyone asserting otherwise on this registry's behalf is overstating what it does.",
-    "extractive_system_test": "This registry routes people to official public channels and holds no personal data. It does not improve any institution's throughput as its purpose, and it cannot function as a screening signal because it has no field for a person."
   }
 }
