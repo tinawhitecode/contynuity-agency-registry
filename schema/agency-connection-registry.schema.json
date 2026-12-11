@@ -259,7 +259,7 @@
     },
     "claims": {
       "type": "object",
-      "description": "What this registry does and does not claim against the three questions Mozilla Foundation asks of every bet."
+      "description": "What this registry does and does not assert."
     }
   },
   "definitions": {
